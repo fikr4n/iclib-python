@@ -62,8 +62,9 @@ def to_gregorian(y, m, d):
 	int - month [1..12]
 	int - day of month [1..31]
 	"""
+	if m < 1 or m > 12: raise ValueError("month must be in 1..12")
 	index = (y - 1420) * 12 + m - 1
-	if index < 0 or index > len(_month_len): raise IndexError(index)
+	if index < 0 or index >= len(_month_len): raise IndexError(index)
 	jd = 2451285.5 + sum(i + 29 for i in _month_len[:index]) + d - 1
 	return formula.jd_to_gregorian(jd)
 
